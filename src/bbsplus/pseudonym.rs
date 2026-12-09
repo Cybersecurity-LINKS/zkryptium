@@ -92,9 +92,18 @@ impl BBSplusPseudonym {
     }
 }
 
-#[derive(Debug, PartialEq, Clone, Deserialize)]
+#[derive(PartialEq, Clone, Deserialize)]
 /// A struct representing a pseudonym secret factor used in BBS+ pseudonyms.
+///
+/// It holds a Prover (or Signer entropy) secret: it must never be disclosed, so its
+/// [`Debug`](std::fmt::Debug) output is redacted.
 pub struct PseudonymSecret(pub(crate) Scalar);
+
+impl std::fmt::Debug for PseudonymSecret {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str("PseudonymSecret(<redacted>)")
+    }
+}
 
 impl PseudonymSecret {
     /// Generates a random PseudonymSecret.
