@@ -45,6 +45,16 @@ fn assert_pseudonym_rejected(bytes: &[u8]) {
 }
 
 #[test]
+fn pseudonym_secret_debug_is_redacted() {
+    // NYM-10: the Prover nym secret must not leak through {:?}.
+    let secret = PseudonymSecret::from_bytes(&[0x11; 32]).unwrap();
+    let debug = format!("{:?}", secret);
+    assert_eq!(debug, "PseudonymSecret(<redacted>)");
+    assert!(!debug.contains("11"));
+    assert!(!format!("{:?}", vec![secret]).contains("11"));
+}
+
+#[test]
 fn pseudonym_secret_is_zeroized() {
     use zeroize::{Zeroize, ZeroizeOnDrop};
     fn zeroize_on_drop<T: ZeroizeOnDrop>() {}
